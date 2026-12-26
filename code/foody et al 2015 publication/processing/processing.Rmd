@@ -32,7 +32,7 @@ library(stringr)
 library(forcats)
 
 # create director
-dir.create("../../data/processed/")
+dir.create("../../../data/processed/", recursive = TRUE, showWarnings = FALSE)
 
 # turn off scientific notation
 options(scipen = 999)
@@ -68,7 +68,7 @@ data_processed <- data_extracted |>
 ```{r}
 
 #dir.create("../../../data/extracted/foody et al 2015 publication/")
-dir.create("../../../data/processed/foody et al 2015 publication/")
+dir.create("../../../data/processed/foody et al 2015 publication/", recursive = TRUE, showWarnings = FALSE)
 
 #write_csv(data_processed, "../../../data/extracted/foody et al 2015 publication/data_extracted_all.csv")
 

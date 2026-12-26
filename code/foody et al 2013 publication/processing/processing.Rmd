@@ -31,7 +31,7 @@ library(forcats)
 library(janitor)
 
 # create director
-dir.create("../../data/processed/")
+dir.create("../../../data/processed/foody et al 2013 publication/", recursive = TRUE, showWarnings = FALSE)
 
 # turn off scientific notation
 options(scipen = 999)
@@ -131,7 +131,7 @@ data_processed <- data_combined |>
 
 ```{r}
 
-dir.create("../../../data/extracted/foody et al 2013 publication/")
+dir.create("../../../data/extracted/foody et al 2013 publication/", recursive = TRUE, showWarnings = FALSE)
 
 write_csv(data_processed, "../../../data/extracted/foody et al 2013 publication/data_extracted_all.csv")
 
