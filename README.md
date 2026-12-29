@@ -38,14 +38,14 @@ Knit the following .Rmd files in RStudio in the following order. Kniting the fil
 - `code/foody et al 2015 publication/processing/processing.Rmd`
   - This file processes the summary statistics extracted from the 2015 article.
 - `code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd`
-  - This file runs the analyses on the data extracted from the 2013 article without applying any alpha corrections.
+  - This file runs the analyses on the data extracted from the 2013 article using uncorrected 95% confidence intervals (alpha = .05). It includes the pooled distress score. It also shows Holm-corrected *p* values, which do not affect the intervals.
 - `code/foody et al 2013 publication/analysis/analysis_bonferroni_corrections.Rmd`
-  - This file runs the same analyses on the same data, with the exception of applying bonferroni corrections.
+  - This file runs the same analyses of the three outcome measures using Bonferroni-corrected 98.33% confidence intervals (alpha = .05/3). The pooled distress score is a single test, so it is not included.
 - `code/foody et al 2015 publication/analysis/analysis_no_corrections.Rmd`
-  - This file runs the analyses on the data extracted from the 2015 article without applying any alpha corrections.
+  - This file runs the analyses on the data extracted from the 2015 article using uncorrected 95% confidence intervals (alpha = .05). It includes the pooled distress score. It also shows Bonferroni-corrected *p* values, which do not affect the intervals.
 - `code/foody et al 2015 publication/analysis/analysis_bonferroni_corrections.Rmd`
-  - This file runs the same analyses on the same data, with the exception of applying bonferroni corrections.
+  - This file runs the same analyses of the three outcome measures using Bonferroni-corrected 98.33% confidence intervals (alpha = .05/3). The pooled distress score is a single test, so it is not included.
 - `code/multiverse/multiverse.Rmd`
-  - This file loads from disk the results of each permutation of the analyses and creates multiverse plots from them.
+  - This file loads from disk the results of each permutation of the analyses and creates multiverse plots from them. It uses the results of both the uncorrected and the Bonferroni-corrected files for each study, because whether to correct for multiple testing is one of the analytic choices in the multiverse. Neither set of files replaces the other.
 - `code/comparisons with previous publications/analysis/analysis.Rmd`
   - This file plots data from previously published studies on distress inductions that included a negative control condition (i.e., post-delay measurement without an intervention). It also calculates the effect sizes for those studies that are reported in the manuscript, and saves Figure 1.

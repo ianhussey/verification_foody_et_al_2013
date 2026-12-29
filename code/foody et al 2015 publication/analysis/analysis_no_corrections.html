@@ -12,7 +12,7 @@
 <meta name="author" content="Ian Hussey" />
 
 
-<title>Analysis of Foody et al. (2015)</title>
+<title>Analysis of Foody et al. (2015): Uncorrected 95% confidence intervals</title>
 
 <script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -1899,13 +1899,34 @@ border-radius: 0px;
 
 
 
-<h1 class="title toc-ignore">Analysis of Foody et al. (2015)</h1>
+<h1 class="title toc-ignore">Analysis of Foody et al. (2015):
+Uncorrected 95% confidence intervals</h1>
 <h4 class="author">Ian Hussey</h4>
-<h4 class="date">26 December, 2026</h4>
+<h4 class="date">29 December, 2026</h4>
 
 </div>
 
 
+<div id="about-this-report" class="section level1">
+<h1>About this report</h1>
+<p>This report calculates the effect sizes for Foody et al. (2015; the
+replication study) with <strong>uncorrected 95% confidence
+intervals</strong> (alpha = .05). These are calculated for each of the
+three outcome measures and for the pooled distress score, both with and
+without controlling for baseline.</p>
+<p>“No corrections” in the file name refers to the confidence intervals.
+This report also shows Bonferroni-corrected <em>p</em> values, but these
+do not affect the intervals and are not used in the multiverse
+analysis.</p>
+<p>The companion report,
+<code>analysis_bonferroni_corrections.Rmd</code>, repeats the analyses
+of the three outcome measures with Bonferroni-corrected 98.33%
+confidence intervals.</p>
+<p>Neither report replaces the other. Whether to correct for multiple
+testing is one of the analytic choices in the multiverse analysis, so
+<code>code/multiverse/multiverse.Rmd</code> uses the results of
+both.</p>
+</div>
 <div id="dependencies-and-functions" class="section level1">
 <h1>Dependencies and functions</h1>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="co"># dependencies</span></span>
@@ -2019,8 +2040,8 @@ border-radius: 0px;
 </div>
 <div id="corrected-p-values-for-rm-anovas" class="section level1">
 <h1>Corrected <em>p</em> values for RM-ANOVAs</h1>
-<p><em>p</em> values extracted from text and corrected via Bonferroni
-corrections</p>
+<p><em>p</em> values extracted from text. No corrections were needed, as
+explained below.</p>
 <p>Foody et al. (2015) reported <em>p</em> values for both their 6X4 and
 6X2 RM-ANOVAs’ interaction effects that were all non significant:</p>
 <ul>
@@ -2046,8 +2067,8 @@ squared=.17</li>
 self-vs other): F(5, 42)=.93, p=.47, partial eta squared=.10.</li>
 </ul></li>
 </ul>
-<p>As such there was no need to correct these Using Bonferroni
-corrections for multiple testing.</p>
+<p>As such, there was no need to apply corrections for multiple testing
+to these.</p>
 </div>
 <div id="reproduce-original-plot" class="section level1">
 <h1>Reproduce original plot</h1>
@@ -2067,7 +2088,8 @@ corrections for multiple testing.</p>
 <p>Using independent Welch’s <em>t</em>-tests</p>
 <div id="outcome-measures-reported-in-foody-et-al.-2015" class="section level2">
 <h2>Outcome measures reported in Foody et al. (2015)</h2>
-<p>Adjusted p values via Bonferroni corrections</p>
+<p>Confidence intervals are uncorrected 95% CIs. Adjusted <em>p</em>
+values are calculated via Bonferroni corrections.</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>es <span class="ot">&lt;-</span> data_postintervention <span class="sc">|&gt;</span></span>
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">outcome_measure =</span> outcome) <span class="sc">|&gt;</span></span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> condition,</span>
@@ -2079,7 +2101,7 @@ corrections for multiple testing.</p>
 <span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>                              <span class="at">sd2 =</span> .<span class="sc">$</span>sd_hierarchy,</span>
 <span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>                              <span class="at">n1 =</span> .<span class="sc">$</span>n_distinction,</span>
 <span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>                              <span class="at">n2 =</span> .<span class="sc">$</span>n_hierarchy,</span>
-<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a>                              <span class="at">alpha =</span> <span class="fl">0.05</span>)) <span class="sc">|&gt;</span> <span class="co"># bonferroni corrections</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a>                              <span class="at">alpha =</span> <span class="fl">0.05</span>)) <span class="sc">|&gt;</span> <span class="co"># uncorrected 95% CIs</span></span>
 <span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
 <span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">outcome_measure =</span> <span class="fu">str_to_sentence</span>(outcome_measure)) <span class="sc">|&gt;</span></span>
 <span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">p_adjusted =</span> <span class="fu">p.adjust</span>(p, <span class="at">method =</span> <span class="st">&quot;bonferroni&quot;</span>),</span>
@@ -2783,7 +2805,7 @@ Distress (pooled)
 <span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a>                              <span class="at">sd2 =</span> .<span class="sc">$</span>sd_hierarchy,</span>
 <span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a>                              <span class="at">n1 =</span> .<span class="sc">$</span>n_distinction,</span>
 <span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a>                              <span class="at">n2 =</span> .<span class="sc">$</span>n_hierarchy,</span>
-<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a>                              <span class="at">alpha =</span> <span class="fl">0.05</span>)) <span class="sc">|&gt;</span> <span class="co"># bonferroni corrections</span></span>
+<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a>                              <span class="at">alpha =</span> <span class="fl">0.05</span>)) <span class="sc">|&gt;</span> <span class="co"># uncorrected 95% CIs</span></span>
 <span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
 <span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">outcome_measure =</span> <span class="fu">str_to_sentence</span>(outcome_measure)) <span class="sc">|&gt;</span></span>
 <span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">outcome_measure =</span> <span class="fu">fct_relevel</span>(outcome_measure, <span class="st">&quot;Stress&quot;</span>, <span class="st">&quot;Anxiety&quot;</span>, <span class="st">&quot;Discomfort&quot;</span>)) <span class="sc">|&gt;</span></span>
@@ -2993,11 +3015,11 @@ Distress (pooled)
 ## [1] stats     graphics  grDevices utils     datasets  methods   base     
 ## 
 ## other attached packages:
-##  [1] pwr_1.3-0        psych_2.6.9      scrutiny_1.0.0   statcheck_1.6.1 
-##  [5] patchwork_1.3.2  kableExtra_1.4.1 knitr_1.53       lubridate_1.9.5 
-##  [9] purrr_1.2.2      tibble_3.3.1     ggplot2_4.0.5    tidyverse_2.0.0 
-## [13] stringr_1.6.0    readxl_1.6.0     janitor_2.2.1    forcats_1.0.1   
-## [17] readr_2.2.0      tidyr_1.3.2      dplyr_1.2.1     
+##  [1] psych_2.6.9      scrutiny_1.0.0   readxl_1.6.0     statcheck_1.6.1 
+##  [5] patchwork_1.3.2  janitor_2.2.1    kableExtra_1.4.1 knitr_1.53      
+##  [9] lubridate_1.9.5  forcats_1.0.1    stringr_1.6.0    dplyr_1.2.1     
+## [13] purrr_1.2.2      readr_2.2.0      tidyr_1.3.2      tibble_3.3.1    
+## [17] ggplot2_4.0.5    tidyverse_2.0.0 
 ## 
 ## loaded via a namespace (and not attached):
 ##  [1] gtable_0.3.6       xfun_0.61          bslib_0.12.0       htmlwidgets_1.6.4 

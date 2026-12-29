@@ -1,5 +1,5 @@
 ---
-title: "Analysis of Foody et al. (2013)"
+title: "Analysis of Foody et al. (2013): Uncorrected 95% confidence intervals"
 author: "Ian Hussey"
 date: "`r format(Sys.time(), '%d %B, %Y')`"
 output:
@@ -17,6 +17,16 @@ knitr::opts_chunk$set(message = FALSE,
                       warning = FALSE)
 
 ```
+
+# About this report
+
+This report calculates the effect sizes for Foody et al. (2013; the original study) with **uncorrected 95% confidence intervals** (alpha = .05). These are calculated for each of the three outcome measures and for the pooled distress score, both with and without controlling for baseline.
+
+"No corrections" in the file name refers to the confidence intervals. This report also shows Holm-corrected *p* values, but these do not affect the intervals and are not used in the multiverse analysis.
+
+The companion report, `analysis_bonferroni_corrections.Rmd`, repeats the analyses of the three outcome measures with Bonferroni-corrected 98.33% confidence intervals.
+
+Neither report replaces the other. Whether to correct for multiple testing is one of the analytic choices in the multiverse analysis, so `code/multiverse/multiverse.Rmd` uses the results of both.
 
 # Dependencies and functions
 
@@ -185,7 +195,7 @@ Using independent Welch's *t*-tests
 
 ## Outcome measures reported in Foody et al. (2013)
 
-Adjusted p values via Bonferroni corrections
+Confidence intervals are uncorrected 95% CIs. Adjusted *p* values are calculated via Holm corrections.
 
 ```{r fig.height=2, fig.width=5}
 
@@ -201,7 +211,7 @@ es_assuming_sem <- data_postintervention |>
                               sd2 = .$sd_assuming_sem_hierarchy,
                               n1 = .$n_distinction,
                               n2 = .$n_hierarchy,
-                              alpha = 0.05)) |> 
+                              alpha = 0.05)) |> # uncorrected 95% CIs
   ungroup() |>
   mutate(outcome_measure = str_to_sentence(outcome_measure)) |>
   mutate(p_holm_adjusted = p.adjust(p, method = "holm"),
@@ -412,7 +422,7 @@ es_assuming_ci_baseline <- data_baseline |>
                               sd2 = .$sd_assuming_ci_hierarchy,
                               n1 = .$n_distinction,
                               n2 = .$n_hierarchy,
-                              alpha = 0.05)) |> # bonferroni corrections
+                              alpha = 0.05)) |> # uncorrected 95% CIs
   ungroup() |>
   mutate(outcome_measure = str_to_sentence(outcome_measure))
 
@@ -453,7 +463,7 @@ es_assuming_sem_baseline <- data_baseline |>
                               sd2 = .$sd_assuming_sem_hierarchy,
                               n1 = .$n_distinction,
                               n2 = .$n_hierarchy,
-                              alpha = 0.05)) |> # bonferroni corrections
+                              alpha = 0.05)) |> # uncorrected 95% CIs
   ungroup() |>
   mutate(outcome_measure = str_to_sentence(outcome_measure)) |>
   mutate(outcome_measure = fct_relevel(outcome_measure, "Stress", "Anxiety", "Discomfort")) |>
