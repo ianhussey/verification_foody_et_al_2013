@@ -32,14 +32,13 @@ library(kableExtra)
 library(janitor)
 library(forcats)
 library(patchwork)
-library(ggstance)
 
 # disable scientific notation
 options(scipen=999)
 
 # create director
-dir.create("plots/")
-dir.create("tables/")
+dir.create("plots/", recursive = TRUE, showWarnings = FALSE)
+dir.create("tables/", recursive = TRUE, showWarnings = FALSE)
 
 
 #' apa_p_value
@@ -229,9 +228,24 @@ p4 <-
         legend.background = element_rect(fill='transparent'),
         legend.box.background = element_rect(fill='white'))
 
-library(patchwork)
 p_combined <- p3 + p4
 p_combined
+
+# Figure 1 in the manuscript: negative controls only
+ggplot2::ggsave(filename = "plots/negative controls.pdf", 
+                plot     = p3,
+                device   = "pdf",
+                width    = 5, 
+                height   = 4, 
+                units    = "in")
+
+ggplot2::ggsave(filename = "plots/negative controls.png", 
+                plot     = p3,
+                width    = 5, 
+                height   = 4, 
+                units    = "in",
+                dpi      = 600,
+                bg       = "white")
 
 ggplot2::ggsave(filename = "plots/recreated compared to negative controls.pdf", 
                 plot     = p_combined,
@@ -239,6 +253,74 @@ ggplot2::ggsave(filename = "plots/recreated compared to negative controls.pdf",
                 width    = 10, 
                 height   = 4, 
                 units    = "in")
+
+```
+
+## Table means
+
+```{r}
+
+dat_negative_controls |>
+  kable() |>
+  kable_classic(full_width = FALSE)
+
+```
+
+## Table effect sizes
+
+Positive values represent less anxiety.
+
+```{r}
+
+data_es_negative_controls <-
+  bind_rows(
+    dat_negative_controls |>
+      pivot_wider(names_from = timepoint,
+                  values_from = c(m, sd, n, se)) |>
+      group_by(study) |>
+      do(t_test_from_descriptives(m1 = .$m_Baseline, 
+                                  m2 = .$m_Postinduction, 
+                                  sd1 = .$sd_Baseline, 
+                                  sd2 = .$sd_Postinduction, 
+                                  n1 = .$n_Baseline, 
+                                  n2 = .$n_Postinduction)) |>
+      mutate(comparison = "Baseline vs postinduction"),
+    
+    dat_negative_controls |>
+      pivot_wider(names_from = timepoint,
+                  values_from = c(m, sd, n, se)) |>
+      group_by(study) |>
+      do(t_test_from_descriptives(m1 = .$m_Postinduction, 
+                                  m2 = .$m_Postdelay, 
+                                  sd1 = .$sd_Postinduction, 
+                                  sd2 = .$sd_Postdelay, 
+                                  n1 = .$n_Postinduction, 
+                                  n2 = .$n_Postdelay)) |>
+      mutate(comparison = "Postinduction vs postdelay"),
+    
+    dat_negative_controls |>
+      pivot_wider(names_from = timepoint,
+                  values_from = c(m, sd, n, se)) |>
+      group_by(study) |>
+      do(t_test_from_descriptives(m1 = .$m_Baseline, 
+                                  m2 = .$m_Postdelay, 
+                                  sd1 = .$sd_Baseline, 
+                                  sd2 = .$sd_Postdelay, 
+                                  n1 = .$n_Baseline, 
+                                  n2 = .$n_Postdelay)) |>
+      mutate(comparison = "Baseline vs postdelay") 
+  ) |>
+  select(study, comparison, hedges_g, lower = hedges_g_ci_lower, upper = hedges_g_ci_upper, 
+         t, df, p) |>
+  mutate(p = apa_p_value(p, digits = 5)) |>
+  arrange(study) |>
+  round_all_but_p_values()
+
+data_es_negative_controls |>
+  kable() |>
+  kable_classic(full_width = FALSE)
+
+write_csv(data_es_negative_controls, "tables/effect sizes negative controls.csv")
 
 ```
 

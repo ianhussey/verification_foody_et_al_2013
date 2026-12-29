@@ -1,5 +1,5 @@
 ---
-title: "Analysis of Foody et al. (2015)"
+title: "Analysis of Foody et al. (2015): Bonferroni-corrected 98.33% confidence intervals"
 author: "Ian Hussey"
 date: "`r format(Sys.time(), '%d %B, %Y')`"
 output:
@@ -17,6 +17,14 @@ knitr::opts_chunk$set(message = FALSE,
                       warning = FALSE)
 
 ```
+
+# About this report
+
+This report calculates the effect sizes for Foody et al. (2015; the replication study) with **Bonferroni-corrected 98.33% confidence intervals** (alpha = .05/3 = .0167). These are calculated for each of the three outcome measures, both with and without controlling for baseline. The pooled distress score is a single test, so it is not corrected and is not included here.
+
+The companion report, `analysis_no_corrections.Rmd`, contains the same analyses with uncorrected 95% confidence intervals, and the analyses of the pooled distress score. The effect sizes themselves are the same in both reports.
+
+Neither report replaces the other. Whether to correct for multiple testing is one of the analytic choices in the multiverse analysis, so `code/multiverse/multiverse.Rmd` uses the results of both.
 
 # Dependencies and functions
 
@@ -130,7 +138,7 @@ length(sample_size) == 1
 
 # Corrected *p* values for RM-ANOVAs
 
-*p* values extracted from text and corrected via Bonferroni corrections
+*p* values extracted from text. No corrections were needed, as explained below.
 
 Foody et al. (2015) reported *p* values for both their 6X4 and 6X2 RM-ANOVAs' interaction effects that were all non significant:
 
@@ -144,7 +152,7 @@ Foody et al. (2015) reported *p* values for both their 6X4 and 6X2 RM-ANOVAs' in
   - 6X4 RM-ANOVA interaction effect: F(5, 42) =1.71, p=.059, partial eta squared=.17
   - 6X2 RM-ANOVA interaction effect (just hierarchy vs distinction, no self-vs other): F(5, 42)=.93, p=.47, partial eta squared=.10.
   
-As such there was no need to correct these Using Bonferroni corrections for multiple testing.
+As such, there was no need to apply corrections for multiple testing to these.
 
 # Reproduce original plot
 
@@ -193,7 +201,7 @@ Using independent Welch's *t*-tests
 
 ## Outcome measures reported in Foody et al. (2015)
 
-Adjusted p values via Bonferroni corrections
+Confidence intervals are Bonferroni-corrected 98.33% CIs. Adjusted *p* values are calculated via Bonferroni corrections.
 
 ```{r fig.height=2, fig.width=5}
 
@@ -259,7 +267,7 @@ es |>
 
 ```
 
-NOTE THAT CIS ARE 98.33% CIS NOT 95% CISs, as they have bonferroni corrections applied
+Note that the confidence intervals are 98.33% CIs, not 95% CIs, as Bonferroni corrections have been applied.
 
 ### Pairwise comparisons of effect sizes
 

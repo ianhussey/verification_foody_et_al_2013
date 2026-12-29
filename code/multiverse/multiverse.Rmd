@@ -39,7 +39,7 @@ library(ggtext)
 #library(patchwork)
 library(cowplot)
 
-dir.create("plots")
+dir.create("plots", recursive = TRUE, showWarnings = FALSE)
 
 ```
 
@@ -125,7 +125,7 @@ data_combined <-
       select(study, outcome_measure, control_for_baseline, multiple_testing_corrections,
              hedges_g = adjusted_hedges_g, lower = adjusted_lower, upper = adjusted_upper)
   ) |>
-  mutate(significant = ifelse(lower > 0, "Significant", "Non-significant")) 
+  mutate(significant = ifelse(lower > 0 | upper < 0, "Significant", "Non-significant")) 
 
 ```
 
@@ -215,6 +215,13 @@ ggsave(filename = "plots/p_multiverse_original.pdf",
        device = "pdf",
        width = 4.5,
        height = 4)
+
+ggsave(filename = "plots/p_multiverse_original.png",
+       plot = p_multiverse_original, 
+       width = 6,
+       height = 5,
+       dpi = 600,
+       bg = "white")
 
 ```
 
@@ -316,6 +323,13 @@ ggsave(filename = "plots/p_multiverse_replication.pdf",
        device = "pdf",
        width = 4.5,
        height = 4)
+
+ggsave(filename = "plots/p_multiverse_replication.png",
+       plot = p_multiverse_replication, 
+       width = 6,
+       height = 5,
+       dpi = 600,
+       bg = "white")
 
 ```
 
