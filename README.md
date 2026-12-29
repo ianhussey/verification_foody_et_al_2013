@@ -7,6 +7,7 @@
 Foody, M., Barnes-Holmes, Y., Barnes-Holmes, D., & Luciano, C. (2013). An Empirical Investigation of Hierarchical versus Distinction Relations in a Self-based ACT Exercise. *International Journal of Psychology*. https://www.ijpsy.com/volumen13/num3/368/an-empirical-investiga-tion-of-hierarchical-EN.pdf
 
 - note that this journal does not issue DOIs
+- the article PDF is not included in this repository, but is available from the link above. It is not needed to run the analyses.
 
 
 
@@ -49,3 +50,9 @@ Knit the following .Rmd files in RStudio in the following order. Kniting the fil
   - This file loads from disk the results of each permutation of the analyses and creates multiverse plots from them. It uses the results of both the uncorrected and the Bonferroni-corrected files for each study, because whether to correct for multiple testing is one of the analytic choices in the multiverse. Neither set of files replaces the other.
 - `code/comparisons with previous publications/analysis/analysis.Rmd`
   - This file plots data from previously published studies on distress inductions that included a negative control condition (i.e., post-delay measurement without an intervention). It also calculates the effect sizes for those studies that are reported in the manuscript, and saves Figure 1.
+
+
+
+## Licence
+
+The code, data and written materials in this repository are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see `LICENSE`. This does not cover third-party material, such as the images of the figures from Foody et al. (2013) in `data/raw` and `data/extracted`.

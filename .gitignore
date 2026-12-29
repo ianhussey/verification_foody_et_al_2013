@@ -3,3 +3,6 @@
 .Rhistory
 old/*
 TODO.md
+
+# published articles, which are not redistributed here
+data/raw/**/*.pdf
