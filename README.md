@@ -11,9 +11,9 @@ Foody, M., Barnes-Holmes, Y., Barnes-Holmes, D., & Luciano, C. (2013). An Empiri
 
 
 
-## Linked OSF project
+## Linked Zenodo project
 
-https://osf.io/ztd8n
+https://doi.org/10.5281/zenodo.25765549
 
 
 
